@@ -1,0 +1,18 @@
+name: graphite test
+on:
+  push:
+    branches: ['tmp/ci-*']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container:
+      image: quay.io/prometheus/golang-builder:1.27-base
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: prometheus/promci-setup@55bd31fe92710532260eb57c554f2697363285c5
+      - run: make GO_ONLY=1 SKIP_GOLANGCI_LINT=1
